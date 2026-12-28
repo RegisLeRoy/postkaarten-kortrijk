@@ -12,7 +12,7 @@ let haak = { beheer: false, wijzig() {}, toon() {}, label: c => ({ textContent: 
 $('work').insertAdjacentHTML('afterbegin', `<div id="mapbox"><div id="map"></div>
   <div id="search"><form id="sf"><input id="q" type="search" aria-label="Zoek een straat in Kortrijk" placeholder="Zoek een straat in Kortrijk" autocomplete="off"><button>Zoek</button></form><div id="hits" aria-live="polite"></div></div>
   <div id="hint" role="status" hidden></div><div id="nomap" role="alert" hidden><h2>De achtergrondkaart laadt niet</h2><p>Controleer je internetverbinding of een blokkering door je netwerk.</p><button id="retry">Opnieuw proberen</button></div></div>`);
-document.body.insertAdjacentHTML('beforeend', `<dialog id="cmp" aria-labelledby="c-title"><div class="bar"><h2 id="c-title"></h2>
+document.body.insertAdjacentHTML('beforeend', `<dialog id="cmp" aria-labelledby="c-title"><div class="bar"><h2 id="c-title" tabindex="-1" autofocus></h2>
   <div class="seg" id="src"><button data-v="air">Luchtfoto</button><button data-v="street">Street View</button><button data-v="photo">Foto van nu</button></div>
   <div class="seg" id="mode"><button data-v="side">Naast elkaar</button><button data-v="over">Over elkaar</button></div><button id="c-close">Sluiten</button></div>
  <div id="stage"><div id="then"><img id="c-img" alt="" draggable="false"><span class="tag" id="c-then"></span></div><div id="now"></div></div>
@@ -89,7 +89,7 @@ export function setPlacing(on) {
 
 /* ---------- Zijpaneel ---------- */
 export function select(id) {
-  sel = id; const c = cur(); setPlacing(haak.beheer && !!c && !placed(c)); render();
+  sel = id; const c = cur(); setPlacing(haak.beheer && !!c && !placed(c)); render(); map.invalidateSize({ animate: false }); // op een gsm is de kaart kleiner bij een open postkaart
   if (c && placed(c)) map.setView(ahead(c, 30), Math.max(18, map.getZoom()));
   $('side').scrollTop = 0;
   history.replaceState(null, '', c ? '#kaart=' + encodeURIComponent(c.id) : location.pathname + location.search);
@@ -155,7 +155,7 @@ function openCompare() {
   $('l-sv').href = streetUrl(c); $('l-ge').href = earthUrl(c);
   src = c.embed ? 'street' : c.nu ? 'photo' : 'air'; mode = 'side';
   $('src').querySelector('[data-v=photo]').hidden = !haak.beheer && !c.nu;
-  c.ov ||= { x: .3, y: .25, s: 40, o: 60 }; $('o-op').value = c.ov.o; $('o-size').value = c.ov.s; lock(false);
+  c.ov ||= innerWidth <= 760 ? { x: .05, y: .2, s: 90, o: 60 } : { x: .3, y: .25, s: 40, o: 60 }; $('o-op').value = c.ov.o; $('o-size').value = c.ov.s; lock(false);
   $('cmp').showModal(); drawCompare();
 }
 export function drawCompare() {
