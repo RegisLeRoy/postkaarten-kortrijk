@@ -74,14 +74,19 @@ function drawSelected(c) {
   const spot = L.marker([c.lat, c.lng], { draggable: haak.beheer, title: 'Standplaats van de fotograaf', icon: L.divIcon({ className: 'spot', iconSize: [24, 24] }) }).addTo(layer);
   if (haak.beheer) aim = L.marker(ahead(c, 60), { draggable: true, title: 'Kijkrichting', icon: L.divIcon({ className: 'aim', iconSize: [26, 26] }) }).addTo(layer);
   if (!haak.beheer) return;
-  spot.on('drag', e => { ({ lat: c.lat, lng: c.lng } = e.latlng); cone.setLatLngs(conePts(c)); aim.setLatLng(ahead(c, 60)); }).on('dragend', () => { c.embed = ''; haak.wijzig(c); });
-  aim.on('drag', e => { c.head = headingTo(c, e.latlng); cone.setLatLngs(conePts(c)); haak.toon(c); }).on('dragend', () => { aim.setLatLng(ahead(c, 60)); haak.wijzig(c); });
+  spot.on('drag', e => { ({ lat: c.lat, lng: c.lng } = e.latlng); cone.setLatLngs(conePts(c)); aim.setLatLng(ahead(c, 60)); }).on('dragend', () => { draaiStraatbeeld(c); haak.wijzig(c); });
+  aim.on('drag', e => { c.head = headingTo(c, e.latlng); cone.setLatLngs(conePts(c)); haak.toon(c); }).on('dragend', () => { aim.setLatLng(ahead(c, 60)); draaiStraatbeeld(c); haak.wijzig(c); });
 }
 map.on('click', e => {
   const c = cur(); if (!placing || !c) return;
-  c.lat = e.latlng.lat; c.lng = e.latlng.lng; c.embed = ''; setPlacing(false); haak.wijzig(c); render();
+  c.lat = e.latlng.lat; c.lng = e.latlng.lng; draaiStraatbeeld(c); setPlacing(false); haak.wijzig(c); render();
   if (map.getZoom() < 18) map.setView(e.latlng, 18);
 });
+/* Een kleine verplaatsing behoudt het beeld van Street View, een grote niet. De kijkrichting draait mee. */
+export function draaiStraatbeeld(c) {
+  const p = /!1d(-?[\d.]+)!2d(-?[\d.]+)!3f[\d.]+/.exec(c.embed || '');
+  c.embed = p && L.latLng(c.lat, c.lng).distanceTo([+p[1], +p[2]]) < 40 ? c.embed.replace(/!3f[\d.]+/, '!3f' + Math.round(c.head) % 360) : '';
+}
 export function setPlacing(on) {
   placing = on; $('hint').hidden = !on; $('hint').textContent = 'Klik op de plek waar de fotograaf stond';
   $('map').style.cursor = on ? 'crosshair' : '';

@@ -1,6 +1,6 @@
 // Het beheer: kaarten toevoegen, wijzigen, wissen en publiceren.
 // Wijzigingen staan eerst als concept in deze browser (IndexedDB) en gaan pas na “Publiceren” naar de site.
-import { $, ROOT, el, start, kaarten, zetKaarten, cur, placed, wind, select, render, openLink, setPlacing, drawCompare, helpBox, embedSrc, streetUrl, toast, laadKaarten } from './kern.js';
+import { $, ROOT, el, start, kaarten, zetKaarten, cur, placed, wind, select, render, openLink, setPlacing, draaiStraatbeeld, drawCompare, helpBox, embedSrc, streetUrl, toast, laadKaarten } from './kern.js';
 import { toJpeg, bytes, download, day, zip, maakKmz } from './bestand.js';
 import { github } from './github.js';
 
@@ -50,7 +50,7 @@ start({
   }
 });
 for (const k of VELD) $('f-' + k).oninput = e => { const c = cur(); c[k] = e.target.value; wijzig(c); };
-$('f-head').oninput = e => { const c = cur(); c.head = +e.target.value; wijzig(c); render(); };
+$('f-head').oninput = e => { const c = cur(); c.head = +e.target.value; draaiStraatbeeld(c); wijzig(c); render(); };
 $('move').onclick = () => setPlacing(true);
 $('del').onclick = () => {
   const c = cur(), vorig = concept.get(c.id);

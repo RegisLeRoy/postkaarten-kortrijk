@@ -8,7 +8,8 @@
 <link rel="stylesheet" href="../lib/leaflet/leaflet.css"><link rel="stylesheet" href="../css/app.css"></head><body>
 <header><h1>Beheer postkaarten</h1><button class="main" id="add">Postkaart toevoegen</button><button id="more">Bewaren en instellingen</button><button id="account"></button></header>
 <div id="work"><aside id="side">
-  <div id="overview" style="display:contents"><div id="status"><p id="s-tekst" role="status"></p><button class="main" id="publiceer">Publiceren</button><button id="herstel">Wijzigingen weggooien</button></div><h2 id="count" aria-live="polite">Postkaarten laden…</h2>
+  <div id="status"><p id="s-tekst" role="status"></p><div class="row"><button class="main" id="publiceer">Publiceren</button><button id="herstel">Wijzigingen weggooien</button></div></div>
+  <div id="overview" style="display:contents"><h2 id="count" aria-live="polite">Postkaarten laden…</h2>
    <input id="filter" type="search" aria-label="Zoek in de postkaarten" placeholder="Zoek in de postkaarten" autocomplete="off">
    <p id="geen" class="soft" hidden>Geen postkaart gevonden. Probeer een ander woord.</p><div id="list"></div></div>
   <div id="edit" style="display:contents" hidden>

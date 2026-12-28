@@ -51,7 +51,7 @@ body.drop::after{content:"Laat de postkaart hier los";position:fixed;inset:0;z-i
 @media(max-height:500px){header{padding:6px 16px}aside{padding:10px 16px;gap:8px}#pic{max-height:27dvh}.bar{padding:6px 12px}}
 @media(max-width:760px),(max-height:500px){#cmp:has(#stage.over) :is(#l-sv,#l-ge){display:none}}
 #info{display:grid;gap:8px}#info p:empty{display:none}
-#status{padding:10px 12px;background:var(--fill);border-radius:4px;display:grid;gap:8px}
+#status{position:sticky;top:-16px;z-index:5;padding:10px 12px;background:var(--fill);border:1px solid var(--line);border-radius:4px;display:grid;gap:8px}
 .card .gewijzigd{color:var(--redtext);font-weight:600}
 #aanmelden{max-width:560px;width:calc(100% - 32px);padding:20px}#aanmelden[open]{display:grid}#aanmelden form{display:grid;gap:14px}
 .vink{grid-template-columns:auto 1fr;align-items:center;gap:10px;font-weight:400}.vink input{width:20px;min-height:20px}
