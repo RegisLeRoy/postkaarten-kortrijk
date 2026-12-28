@@ -7,13 +7,19 @@
    "year": "Na 1884, jaar onbekend",
    "src": "Nels, “Courtrai. Eglise Saint-Eloi et entrée du Parc.”",
    "note": "Plaats goed onderbouwd: gezien vanaf de ingang van het Astridpark, met de Overleiestraat rechts van de kerk. De kerk werd in 1884 ingewijd en staat er nog. De huizen ervoor zijn grotendeels vervangen.",
-   "lat": 50.83395,
-   "lng": 3.2584,
+   "lat": 50.83399158112408,
+   "lng": 3.258346170186997,
    "head": 133,
    "embed": "https://www.google.com/maps/embed?pb=!4v1798486099428!6m8!1m7!1skHvAM0S_wywo4hH1VOgOAA!2m2!1d50.8337803!2d3.2586228!3f133!4f10!5f0.6530859744825106",
    "added": 1798486099428,
    "foto": "fotos/kk-eloois.jpg",
-   "klein": "fotos/klein/kk-eloois.jpg"
+   "klein": "fotos/klein/kk-eloois.jpg",
+   "ov": {
+    "x": 0.3,
+    "y": 0.25,
+    "s": 40,
+    "o": 60
+   }
   },
   {
    "id": "kk-rijselsestraat_michiel",
