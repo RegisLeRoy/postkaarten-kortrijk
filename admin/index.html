@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://geo.api.vlaanderen.be https://raw.githubusercontent.com; connect-src 'self' https://geo.api.vlaanderen.be https://api.github.com; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
+<title>Beheer · Postkaarten van Kortrijk</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="../lib/leaflet/leaflet.css"><link rel="stylesheet" href="../css/app.css"></head><body>
+<header><h1>Beheer postkaarten</h1><button class="main" id="add">Postkaart toevoegen</button><button id="more">Bewaren en instellingen</button><button id="account"></button></header>
+<div id="work"><aside id="side">
+  <div id="overview" style="display:contents"><div id="status"><p id="s-tekst" role="status"></p><button class="main" id="publiceer">Publiceren</button><button id="herstel">Wijzigingen weggooien</button></div><h2 id="count" aria-live="polite">Postkaarten laden…</h2>
+   <input id="filter" type="search" aria-label="Zoek in de postkaarten" placeholder="Zoek in de postkaarten" autocomplete="off">
+   <p id="geen" class="soft" hidden>Geen postkaart gevonden. Probeer een ander woord.</p><div id="list"></div></div>
+  <div id="edit" style="display:contents" hidden>
+   <button id="back">← Alle postkaarten</button><img id="pic" alt="">
+   <button class="main" id="compare">Vergelijk met nu</button>
+   <label>Titel<input id="f-title" maxlength="120"></label>
+   <div class="two"><label>Jaar<input id="f-year" maxlength="60" placeholder="ca. 1910"></label><label>Uitgever of herkomst<input id="f-src" maxlength="160"></label></div>
+   <label>Notitie<textarea id="f-note" rows="5" maxlength="2000"></textarea></label>
+   <label><span>Kijkrichting: <span id="dir"></span></span><input id="f-head" type="range" min="0" max="359"><small>Of sleep het witte bolletje op de kaart naar wat je op de postkaart ziet.</small></label>
+   <div class="row"><button id="move">Plaats opnieuw aanduiden</button><button id="del">Verwijderen</button></div>
+  </div></aside></div>
+<dialog id="aanmelden" aria-labelledby="a-titel"><form method="dialog"><h2 id="a-titel">Aanmelden om te publiceren</h2>
+ <p>Je meldt je aan met een GitHub-sleutel die alleen in dit project mag schrijven. Rondkijken en voorbereiden kan ook zonder.</p>
+ <label>Project op GitHub<input id="a-repo" placeholder="naam/postkaarten-kortrijk" autocomplete="off" spellcheck="false"></label>
+ <label>Sleutel<input id="a-sleutel" type="password" autocomplete="off" spellcheck="false"><small><a id="a-maak" target="_blank" rel="noopener">Maak een sleutel op GitHub</a>. Kies daar bij “Repository access” alleen dit project.</small></label>
+ <label class="vink"><input id="a-onthoud" type="checkbox">Onthouden op dit toestel</label>
+ <p class="fout" id="a-fout" role="alert"></p>
+ <div class="row"><button class="main" id="a-ok">Aanmelden</button><button type="button" id="a-later">Eerst rondkijken</button></div></form></dialog>
+<dialog id="set" aria-labelledby="set-titel"><h2 id="set-titel">Bewaren en instellingen</h2>
+ <p>Haal hier de reservekopie uit je eerdere app binnen. Je ziet eerst wat er verandert; bezoekers zien pas iets na het publiceren.</p>
+ <div class="row"><button id="load">Reservekopie openen</button></div>
+ <p>Staat de site niet op GitHub? Download dan je wijzigingen en zet ze zelf in de map van de site.</p>
+ <div class="row"><button id="zip">Wijzigingen downloaden</button></div>
+ <p>Neem alle geplaatste postkaarten mee naar Google Earth.</p>
+ <div class="row"><button id="kmz">Bestand voor Google Earth maken</button></div>
+ <button class="main" id="set-dicht">Klaar</button></dialog>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden><input type="file" id="pfile" accept="image/jpeg,image/png,image/webp" hidden><input type="file" id="bfile" accept=".json,application/json" hidden>
+<script src="../lib/leaflet/leaflet.js"></script><script type="module" src="../js/admin.js"></script>
+</body></html>
