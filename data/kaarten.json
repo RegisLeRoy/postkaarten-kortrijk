@@ -259,13 +259,19 @@
    "year": "Jaar onbekend",
    "src": "“KORTRIJK. — Doornijkstraat.”",
    "note": "Straat zeker, plek in de straat bij benadering.",
-   "lat": 50.82566397513773,
+   "lat": 50.825647032099745,
    "lng": 3.267424106597901,
    "head": 328.6159327537184,
    "embed": "https://www.google.com/maps/embed?pb=!4v1798485110001!6m8!1m7!1s87pds4TfHf6ozPGnU0SFYg!2m2!1d50.8256391!2d3.2674601!3f329!4f3!5f0.6530859744825106",
    "added": 1798415999982,
    "foto": "fotos/kk-doornikse_kerk.jpg",
-   "klein": "fotos/klein/kk-doornikse_kerk.jpg"
+   "klein": "fotos/klein/kk-doornikse_kerk.jpg",
+   "ov": {
+    "x": 0.3,
+    "y": 0.25,
+    "s": 40,
+    "o": 60
+   }
   },
   {
    "id": "kk-pb_stad",
