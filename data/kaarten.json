@@ -69,13 +69,19 @@
    "year": "Tussen 1875 en 1946",
    "src": "SD, “Palais de Justice / Gerechtshof”",
    "note": "Plaats goed onderbouwd: Burgemeester Nolfstraat. Dit is het gerechtshof van 1875, dat in 1946 volledig uitbrandde. Het huidige gebouw op dezelfde plaats dateert van 1958.",
-   "lat": 50.82758,
-   "lng": 3.2587,
-   "head": 10,
-   "embed": "https://www.google.com/maps/embed?pb=!4v1798486099428!6m8!1m7!1sGzgBtqKvEvAKhU6my2bHlg!2m2!1d50.82767!2d3.2587473!3f5!4f10!5f0.6530859744825106",
+   "lat": 50.827533601603406,
+   "lng": 3.2586935162544255,
+   "head": 8.180830493498547,
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798486099428!6m8!1m7!1sGzgBtqKvEvAKhU6my2bHlg!2m2!1d50.82767!2d3.2587473!3f8!4f10!5f0.6530859744825106",
    "added": 1798486099424,
    "foto": "fotos/kk-gerechtshof.jpg",
-   "klein": "fotos/klein/kk-gerechtshof.jpg"
+   "klein": "fotos/klein/kk-gerechtshof.jpg",
+   "ov": {
+    "x": 0.3,
+    "y": 0.25,
+    "s": 40,
+    "o": 60
+   }
   },
   {
    "id": "kk-rijselsestraat",
