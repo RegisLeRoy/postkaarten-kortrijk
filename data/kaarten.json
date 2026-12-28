@@ -105,13 +105,19 @@
    "year": "Jaar onbekend (na 1892)",
    "src": "“Kortrijk Vandenpeereboomlaan / Bd. Vandenpeereboom”",
    "note": "Straat zeker, plek in de straat bij benadering. Het grote gebouw met de trapgevel links is vermoedelijk het Sint-Paulusgesticht. Kijkrichting: naar het centrum.",
-   "lat": 50.8215,
-   "lng": 3.2555,
+   "lat": 50.82124248082353,
+   "lng": 3.2550537586212163,
    "head": 23,
-   "embed": "https://www.google.com/maps/embed?pb=!4v1798477175003!6m8!1m7!1sFuKtq2tkjLA24lMvHS3saw!2m2!1d50.8215488!2d3.2554858!3f23!4f3!5f0.6530859744825106",
+   "embed": "",
    "added": 1798415999993,
    "foto": "fotos/kk-peereboom_begin.jpg",
-   "klein": "fotos/klein/kk-peereboom_begin.jpg"
+   "klein": "fotos/klein/kk-peereboom_begin.jpg",
+   "ov": {
+    "x": 0.3,
+    "y": 0.25,
+    "s": 40,
+    "o": 60
+   }
   },
   {
    "id": "kk-leiestraat",
