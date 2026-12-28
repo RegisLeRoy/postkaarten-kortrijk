@@ -29,12 +29,12 @@ const opSite = id => site.kaarten.find(c => c.id === id);
 function samen() {
   const l = site.kaarten.filter(c => !concept.has(c.id)).map(c => ({ ...c }));
   for (const r of concept.values()) if (!r.wis) l.push(r.kaart);
-  zetKaarten(l);
+  zetKaarten(l); toonStatus();
 }
 const klaar = () => [...concept.values()].filter(r => r.wis ? opSite(r.id) : placed(r.kaart));
 function toonStatus() {
-  const n = klaar().length, wacht = [...concept.values()].filter(r => !r.wis && !placed(r.kaart)).length;
-  $('s-tekst').textContent = [n ? `${n === 1 ? '1 wijziging is' : n + ' wijzigingen zijn'} nog niet zichtbaar voor bezoekers.` : wacht ? '' : 'Alles is gepubliceerd.', wacht ? `${wacht === 1 ? '1 kaart moet' : wacht + ' kaarten moeten'} nog een plek krijgen.` : ''].filter(Boolean).join(' ');
+  const n = klaar().length, weg = kaarten().filter(c => c.verborgen).length, wacht = [...concept.values()].filter(r => !r.wis && !placed(r.kaart)).length;
+  $('s-tekst').textContent = [n ? `${n === 1 ? '1 wijziging is' : n + ' wijzigingen zijn'} nog niet gepubliceerd.` : wacht ? '' : 'Alles is gepubliceerd.', wacht ? `${wacht === 1 ? '1 kaart moet' : wacht + ' kaarten moeten'} nog een plek krijgen.` : '', weg ? `${weg === 1 ? '1 kaart is' : weg + ' kaarten zijn'} verborgen voor bezoekers.` : ''].filter(Boolean).join(' ');
   $('publiceer').hidden = !n; $('publiceer').disabled = bezig; $('publiceer').textContent = bezig ? 'Bezig met publiceren…' : 'Publiceren'; $('herstel').hidden = !concept.size; $('herstel').disabled = bezig;
 }
 
@@ -42,14 +42,16 @@ function toonStatus() {
 const VELD = ['title', 'year', 'src', 'note'];
 start({
   beheer: true, wijzig, straathulp: streetHelp, fotohulp: photoHelp,
-  label: c => !placed(c) ? { textContent: 'Nog te plaatsen', className: 'todo' } : concept.has(c.id) ? { textContent: opSite(c.id) ? 'Gewijzigd, nog niet gepubliceerd' : 'Nieuw, nog niet gepubliceerd', className: 'gewijzigd' } : { textContent: c.year || 'Jaar onbekend' },
+  label: c => !placed(c) ? { textContent: 'Nog te plaatsen', className: 'todo' } : concept.has(c.id) ? { textContent: opSite(c.id) ? 'Gewijzigd, nog niet gepubliceerd' : 'Nieuw, nog niet gepubliceerd', className: 'gewijzigd' } : c.verborgen ? { textContent: 'Verborgen voor bezoekers', className: 'todo' } : { textContent: c.year || 'Jaar onbekend' },
   toon(c) {
+    $('f-zichtbaar').checked = !c.verborgen;
     for (const k of VELD) if ($('f-' + k).value !== (c[k] || '')) $('f-' + k).value = c[k] || '';
     $('dir').textContent = wind(c.head); $('f-head').value = Math.round(c.head) % 360; $('f-head').disabled = !placed(c);
     $('compare').textContent = placed(c) ? 'Vergelijk met nu' : 'Duid eerst de plek aan op de kaart';
   }
 });
 for (const k of VELD) $('f-' + k).oninput = e => { const c = cur(); c[k] = e.target.value; wijzig(c); };
+$('f-zichtbaar').onchange = e => { const c = cur(); if (e.target.checked) delete c.verborgen; else c.verborgen = true; wijzig(c); };
 $('f-head').oninput = e => { const c = cur(); c.head = +e.target.value; draaiStraatbeeld(c); wijzig(c); render(); };
 $('move').onclick = () => setPlacing(true);
 $('del').onclick = () => {

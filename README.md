@@ -3,7 +3,7 @@
 Oude postkaarten van Kortrijk op de kaart, met de fotograaf op zijn plek en de vergelijking met nu.
 
 - **Viewer** (`index.html`): voor iedereen. Kaart, lijst, zoeken en vergelijken met Street View, luchtfoto of een foto van nu.
-- **Beheer** (`admin/`): kaarten toevoegen, plaatsen, wijzigen, wissen en publiceren.
+- **Beheer** (`admin/`): kaarten toevoegen, plaatsen, wijzigen, wissen en publiceren. Een kaart zonder vinkje bij “Zichtbaar voor bezoekers” staat klaar in het beheer en blijft weg uit de viewer. Dit is geen geheimhouding: de gegevens en foto's staan wel in het openbare project.
 
 ## Online zetten met GitHub Pages
 
