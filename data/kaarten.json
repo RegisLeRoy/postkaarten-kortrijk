@@ -24,7 +24,7 @@
    "lat": 50.82550301602857,
    "lng": 3.265527784824372,
    "head": 29,
-   "embed": "",
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798475386211!6m8!1m7!1sfHapdPwHsJnyqJ_w6waDrA!2m2!1d50.82559497557078!2d3.26555659252456!3f29!4f5!5f0.6530859744825106",
    "added": 1798415999999,
    "foto": "fotos/kk-hallen.jpg",
    "klein": "fotos/klein/kk-hallen.jpg"
@@ -122,7 +122,7 @@
    "lat": 50.829001633702504,
    "lng": 3.264473676681519,
    "head": 155,
-   "embed": "",
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798485110000!6m8!1m7!1s41LdYHfHZbTqnJopY4HZWQ!2m2!1d50.8290458!2d3.2644768!3f155!4f3!5f0.6530859744825106",
    "added": 1798415999992,
    "foto": "fotos/kk-leiestraat.jpg",
    "klein": "fotos/klein/kk-leiestraat.jpg"
@@ -262,7 +262,7 @@
    "lat": 50.82566397513773,
    "lng": 3.267424106597901,
    "head": 328.6159327537184,
-   "embed": "",
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798485110001!6m8!1m7!1s87pds4TfHf6ozPGnU0SFYg!2m2!1d50.8256391!2d3.2674601!3f329!4f3!5f0.6530859744825106",
    "added": 1798415999982,
    "foto": "fotos/kk-doornikse_kerk.jpg",
    "klein": "fotos/klein/kk-doornikse_kerk.jpg"
