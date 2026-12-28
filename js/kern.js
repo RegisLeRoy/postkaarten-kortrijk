@@ -101,7 +101,7 @@ export function openLink() {
 }
 addEventListener('hashchange', openLink);
 
-const past = c => !zoek || [c.title, c.year, c.src, c.note].join(' ').toLocaleLowerCase('nl').includes(zoek);
+const past = c => !zoek || [c.title, c.year, c.src, haak.beheer ? c.note : ''].join(' ').toLocaleLowerCase('nl').includes(zoek);
 $('filter').oninput = e => { zoek = e.target.value.trim().toLocaleLowerCase('nl'); lijst(); };
 export function render() {
   const c = cur(); $('overview').hidden = !!c; $('edit').hidden = !c; drawMap();
