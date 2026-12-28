@@ -77,13 +77,19 @@
    "year": "Jaar onbekend (na 1892)",
    "src": "“Courtrai.— Boulevard Van de Peereboom”",
    "note": "Straat zeker, plek in de straat bij benadering. Kijkrichting: weg van het centrum. Bijna alle oude huizen van deze laan zijn in de bombardementen van 1944 verwoest.",
-   "lat": 50.8222,
-   "lng": 3.25679,
-   "head": 214,
-   "embed": "https://www.google.com/maps/embed?pb=!4v1798477175001!6m8!1m7!1s2dm0uXXfzN3IiNFhDvqeNQ!2m2!1d50.8222885!2d3.2565727!3f214!4f3!5f0.6530859744825106",
+   "lat": 50.822437909835465,
+   "lng": 3.2569152116775513,
+   "head": 218.18709133084684,
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798477175001!6m8!1m7!1s2dm0uXXfzN3IiNFhDvqeNQ!2m2!1d50.8222885!2d3.2565727!3f218!4f3!5f0.6530859744825106",
    "added": 1798415999995,
    "foto": "fotos/kk-peereboom_leien.jpg",
-   "klein": "fotos/klein/kk-peereboom_leien.jpg"
+   "klein": "fotos/klein/kk-peereboom_leien.jpg",
+   "ov": {
+    "x": 0.3,
+    "y": 0.25,
+    "s": 40,
+    "o": 60
+   }
   },
   {
    "id": "kk-peereboom_hoek",
@@ -285,13 +291,19 @@
    "year": "Jaar onbekend (na 1892)",
    "src": "Marthe, “Boulevard Van den Peereboom”",
    "note": "Straat zeker, plek in de straat bij benadering. Kijkrichting: naar het centrum.",
-   "lat": 50.82221,
-   "lng": 3.25646,
+   "lat": 50.821717775541636,
+   "lng": 3.255783319473267,
    "head": 32,
-   "embed": "https://www.google.com/maps/embed?pb=!4v1798477175016!6m8!1m7!1s2dm0uXXfzN3IiNFhDvqeNQ!2m2!1d50.8222885!2d3.2565727!3f32!4f3!5f0.6530859744825106",
+   "embed": "",
    "added": 1798415999981,
    "foto": "fotos/kk-pb_stad.jpg",
-   "klein": "fotos/klein/kk-pb_stad.jpg"
+   "klein": "fotos/klein/kk-pb_stad.jpg",
+   "ov": {
+    "x": 0.3,
+    "y": 0.25,
+    "s": 40,
+    "o": 60
+   }
   },
   {
    "id": "kk-pb_rij",
@@ -327,8 +339,8 @@
    "year": "Jaar onbekend (na 1892)",
    "src": "“Courtrai Boulevard Vandenpeereboom”",
    "note": "Straat zeker, plek in de straat waarschijnlijk maar niet zeker: het begin van de laan aan de stadskant.",
-   "lat": 50.82325,
-   "lng": 3.25854,
+   "lat": 50.823183448932326,
+   "lng": 3.2586747407913212,
    "head": 312,
    "embed": "https://www.google.com/maps/embed?pb=!4v1798477175019!6m8!1m7!1sqqg6e9aKR1CV9vyVhVfPlA!2m2!1d50.8232029!2d3.2588359!3f312!4f3!5f0.6530859744825106",
    "added": 1798415999978,
