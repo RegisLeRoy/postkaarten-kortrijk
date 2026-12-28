@@ -13,8 +13,7 @@
    "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1sr71oiUciY-g4om3YrevsWw!2m2!1d50.8271496!2d3.2658845!3f333!4f8!5f0.6530859744825106",
    "added": 1798488325515,
    "foto": "fotos/kk-markt_belfort.jpg",
-   "klein": "fotos/klein/kk-markt_belfort.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-markt_belfort.jpg"
   },
   {
    "id": "kk-maartenstoren",
@@ -28,8 +27,7 @@
    "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1s3ziDgWVqpdaJcEfv4agKTg!2m2!1d50.8274054!2d3.2666254!3f92!4f18!5f0.6530859744825106",
    "added": 1798488325514,
    "foto": "fotos/kk-maartenstoren.jpg",
-   "klein": "fotos/klein/kk-maartenstoren.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-maartenstoren.jpg"
   },
   {
    "id": "kk-markt_maarten",
@@ -43,8 +41,7 @@
    "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1s3ziDgWVqpdaJcEfv4agKTg!2m2!1d50.8274054!2d3.2666254!3f92!4f12!5f0.6530859744825106",
    "added": 1798488325513,
    "foto": "fotos/kk-markt_maarten.jpg",
-   "klein": "fotos/klein/kk-markt_maarten.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-markt_maarten.jpg"
   },
   {
    "id": "kk-rijselsestraat_hond",
@@ -59,7 +56,12 @@
    "added": 1798488325512,
    "foto": "fotos/kk-rijselsestraat_hond.jpg",
    "klein": "fotos/klein/kk-rijselsestraat_hond.jpg",
-   "verborgen": true
+   "ov": {
+    "x": 0.3,
+    "y": 0.25,
+    "s": 40,
+    "o": 60
+   }
   },
   {
    "id": "kk-doornikse_hallen",
@@ -67,14 +69,13 @@
    "year": "Vermoedelijk na 1906",
    "src": "“Courtrai. La rue de Tournai.”",
    "note": "Straat en kijkrichting goed onderbouwd, plek bij benadering: zicht naar de Grote Markt, met het torentje van de Hallen en daarachter de toren van het postgebouw.",
-   "lat": 50.82562,
-   "lng": 3.26745,
-   "head": 330,
-   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1s87pds4TfHf6ozPGnU0SFYg!2m2!1d50.8256391!2d3.2674601!3f330!4f8!5f0.6530859744825106",
+   "lat": 50.82559450864291,
+   "lng": 3.2676091790199284,
+   "head": 321.8079976119284,
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1s87pds4TfHf6ozPGnU0SFYg!2m2!1d50.8256391!2d3.2674601!3f322!4f8!5f0.6530859744825106",
    "added": 1798488325511,
    "foto": "fotos/kk-doornikse_hallen.jpg",
-   "klein": "fotos/klein/kk-doornikse_hallen.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-doornikse_hallen.jpg"
   },
   {
    "id": "kk-groeningelaan_karel",
@@ -82,14 +83,19 @@
    "year": "Jaar onbekend (vóór 1944)",
    "src": "Wilhelm Hoffmann, Dresden, nr. 3701, “Boulevard de Groeninghe. Institut St Charles”",
    "note": "Laan en gebouw goed onderbouwd, standplaats en kijkrichting zijn een schatting. Het gesticht werd in 1944 zwaar getroffen door een bombardement; daarna kwam er nieuwbouw.",
-   "lat": 50.82814,
-   "lng": 3.27623,
+   "lat": 50.82816046458138,
+   "lng": 3.276235163211823,
    "head": 248,
    "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1sheQKPK6MqtldDy87Rt-Unw!2m2!1d50.8281396!2d3.2762299!3f248!4f8!5f0.6530859744825106",
    "added": 1798488325510,
    "foto": "fotos/kk-groeningelaan_karel.jpg",
    "klein": "fotos/klein/kk-groeningelaan_karel.jpg",
-   "verborgen": true
+   "ov": {
+    "x": 0.3,
+    "y": 0.25,
+    "s": 40,
+    "o": 60
+   }
   },
   {
    "id": "kk-station_oost",
@@ -97,14 +103,13 @@
    "year": "Vóór 1944",
    "src": "L. Lagaert, Brussel, nr. 36, “Courtrai. — La Gare.”",
    "note": "Plaats goed onderbouwd: het oude station op het Stationsplein, schuin gezien naar het westen. Het huidige station staat op dezelfde plaats.",
-   "lat": 50.82487,
-   "lng": 3.26478,
-   "head": 235,
-   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1spYMW6KOljAEmQuwtpUx3_Q!2m2!1d50.8248939!2d3.2648183!3f235!4f5!5f0.6530859744825106",
+   "lat": 50.82486086837532,
+   "lng": 3.2649202644824986,
+   "head": 237.78125568129792,
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1spYMW6KOljAEmQuwtpUx3_Q!2m2!1d50.8248939!2d3.2648183!3f238!4f5!5f0.6530859744825106",
    "added": 1798488325509,
    "foto": "fotos/kk-station_oost.jpg",
-   "klein": "fotos/klein/kk-station_oost.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-station_oost.jpg"
   },
   {
    "id": "kk-station_plantsoen",
@@ -112,14 +117,13 @@
    "year": "Vóór 1944",
    "src": "“COURTRAI - LA GARE”",
    "note": "Plaats zeker: gezien vanaf het plantsoen op het Stationsplein, recht naar het oude station.",
-   "lat": 50.8252,
-   "lng": 3.26439,
-   "head": 178,
-   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1siBlADUccf3gxOq0KI2-fDA!2m2!1d50.8252172!2d3.2643893!3f178!4f5!5f0.6530859744825106",
+   "lat": 50.825196345032126,
+   "lng": 3.2644803822040562,
+   "head": 186.09323633048217,
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1siBlADUccf3gxOq0KI2-fDA!2m2!1d50.8252172!2d3.2643893!3f186!4f5!5f0.6530859744825106",
    "added": 1798488325508,
    "foto": "fotos/kk-station_plantsoen.jpg",
-   "klein": "fotos/klein/kk-station_plantsoen.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-station_plantsoen.jpg"
   },
   {
    "id": "kk-station_nels",
@@ -127,14 +131,13 @@
    "year": "Vóór 1944",
    "src": "Nels, “Courtrai La Gare.”",
    "note": "Plaats goed onderbouwd: het oude station, van dichtbij gezien naar het westen.",
-   "lat": 50.82481,
-   "lng": 3.26461,
-   "head": 245,
-   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1sZWhmBqw53V_NJvcLGPCDiQ!2m2!1d50.8248098!2d3.2646651!3f245!4f5!5f0.6530859744825106",
+   "lat": 50.8248972965128,
+   "lng": 3.264981955289841,
+   "head": 233.9725336418888,
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1sZWhmBqw53V_NJvcLGPCDiQ!2m2!1d50.8248098!2d3.2646651!3f234!4f5!5f0.6530859744825106",
    "added": 1798488325507,
    "foto": "fotos/kk-station_nels.jpg",
-   "klein": "fotos/klein/kk-station_nels.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-station_nels.jpg"
   },
   {
    "id": "kk-gerechtshof_voor",
@@ -142,14 +145,13 @@
    "year": "Vóór 1946",
    "src": "Nels, “Kortrijk Gerechtshof / Courtrai Palais de Justice”",
    "note": "Plaats zeker: recht voor de ingang, vanuit de Koning Leopold I-straat. Dit is het gerechtshof van 1875, dat in 1946 uitbrandde. Het huidige gebouw dateert van 1958.",
-   "lat": 50.82779,
-   "lng": 3.25934,
-   "head": 325,
-   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1sYfh2GqLP5h1xYnqXqLvSoQ!2m2!1d50.827749!2d3.2593888!3f325!4f8!5f0.6530859744825106",
+   "lat": 50.82775724017219,
+   "lng": 3.2593426108360295,
+   "head": 312.3564299690135,
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1sYfh2GqLP5h1xYnqXqLvSoQ!2m2!1d50.827749!2d3.2593888!3f312!4f8!5f0.6530859744825106",
    "added": 1798488325506,
    "foto": "fotos/kk-gerechtshof_voor.jpg",
-   "klein": "fotos/klein/kk-gerechtshof_voor.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-gerechtshof_voor.jpg"
   },
   {
    "id": "kk-gerechtshof_hoek",
@@ -157,14 +159,13 @@
    "year": "Tussen 1875 en 1946",
    "src": "Nels, “Courtrai Le Palais de Justice”",
    "note": "Plaats goed onderbouwd: de noordoostelijke hoek van het gerechtshof van 1875, dat in 1946 uitbrandde.",
-   "lat": 50.82822,
-   "lng": 3.25961,
+   "lat": 50.828219761994845,
+   "lng": 3.2596229016780858,
    "head": 268,
    "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1srvwCW7lZCLB8zPqYLRLamw!2m2!1d50.8282255!2d3.2596097!3f268!4f10!5f0.6530859744825106",
    "added": 1798488325505,
    "foto": "fotos/kk-gerechtshof_hoek.jpg",
-   "klein": "fotos/klein/kk-gerechtshof_hoek.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-gerechtshof_hoek.jpg"
   },
   {
    "id": "kk-palfijn",
@@ -172,14 +173,13 @@
    "year": "Na 1900",
    "src": "Nels, Brussel, serie 41, nr. 19, “Statue Jean Palfyn.”",
    "note": "Plaats zeker: het standbeeld staat er nog. Het stond vanaf 1889 op het Stationsplein en verhuisde in 1900 naar de Havermarkt.",
-   "lat": 50.82566,
-   "lng": 3.26548,
-   "head": 320,
-   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1slRC1-UcowiLsQXmeXGVvWA!2m2!1d50.8256467!2d3.2654324!3f320!4f8!5f0.6530859744825106",
+   "lat": 50.82563940773065,
+   "lng": 3.265411108732224,
+   "head": 319.1755655245631,
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1slRC1-UcowiLsQXmeXGVvWA!2m2!1d50.8256467!2d3.2654324!3f319!4f8!5f0.6530859744825106",
    "added": 1798488325504,
    "foto": "fotos/kk-palfijn.jpg",
-   "klein": "fotos/klein/kk-palfijn.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-palfijn.jpg"
   },
   {
    "id": "kk-broel_desaix",
@@ -187,14 +187,19 @@
    "year": "Jaar onbekend",
    "src": "Desaix, Brussel, “Courtrai — Le Broel (Tours et Pont)”",
    "note": "Plaats zeker. De foto op deze kaart is in spiegelbeeld gedrukt: vensters, huizen en schouwen kloppen pas als je ze omdraait. De fotograaf stond bij de Broelkaai, ten westen van de brug.",
-   "lat": 50.83036,
-   "lng": 3.26632,
-   "head": 62,
-   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1sMAb8WeUyhY9loItxoPdBOQ!2m2!1d50.830454!2d3.2663107!3f62!4f8!5f0.6530859744825106",
+   "lat": 50.830317994836896,
+   "lng": 3.2661902904510502,
+   "head": 71.56508236746595,
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1sMAb8WeUyhY9loItxoPdBOQ!2m2!1d50.830454!2d3.2663107!3f72!4f8!5f0.6530859744825106",
    "added": 1798488325503,
    "foto": "fotos/kk-broel_desaix.jpg",
    "klein": "fotos/klein/kk-broel_desaix.jpg",
-   "verborgen": true
+   "ov": {
+    "x": 0.3,
+    "y": 0.25,
+    "s": 40,
+    "o": 60
+   }
   },
   {
    "id": "kk-gentsekaai",
@@ -208,8 +213,7 @@
    "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1soyL2Gjkfm4v0_u_-QnjEjA!2m2!1d50.8296561!2d3.2643093!3f58!4f3!5f0.6530859744825106",
    "added": 1798488325502,
    "foto": "fotos/kk-gentsekaai.jpg",
-   "klein": "fotos/klein/kk-gentsekaai.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-gentsekaai.jpg"
   },
   {
    "id": "kk-broelbrug",
@@ -217,14 +221,13 @@
    "year": "Jaar onbekend",
    "src": "“Courtrai. Le Pont de Broel.”",
    "note": "Plaats zeker: gezien vanaf de Broelkaai, ten westen van de brug.",
-   "lat": 50.83046,
-   "lng": 3.26631,
-   "head": 64,
-   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1sMAb8WeUyhY9loItxoPdBOQ!2m2!1d50.830454!2d3.2663107!3f64!4f8!5f0.6530859744825106",
+   "lat": 50.83031630070228,
+   "lng": 3.265973031520844,
+   "head": 74.07888582328923,
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1sMAb8WeUyhY9loItxoPdBOQ!2m2!1d50.830454!2d3.2663107!3f74!4f8!5f0.6530859744825106",
    "added": 1798488325501,
    "foto": "fotos/kk-broelbrug.jpg",
-   "klein": "fotos/klein/kk-broelbrug.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-broelbrug.jpg"
   },
   {
    "id": "kk-noordbrug",
@@ -232,14 +235,13 @@
    "year": "Jaar onbekend (vóór 1918)",
    "src": "Nr. 24, “COURTRAI. Le Pont du Nord.”",
    "note": "Brug zeker, standplaats en kijkrichting zijn een schatting. De brug werd op 15 oktober 1918 door de Duitsers opgeblazen. Nu ligt er de nieuwe Noordbrug.",
-   "lat": 50.82945,
-   "lng": 3.2578,
-   "head": 274,
-   "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1sBE77o7bNe-YTK3cu2pgftQ!2m2!1d50.8292715!2d3.2575549!3f274!4f3!5f0.6530859744825106",
+   "lat": 50.82972334980938,
+   "lng": 3.2590234279632573,
+   "head": 263.1817800358392,
+   "embed": "",
    "added": 1798488325500,
    "foto": "fotos/kk-noordbrug.jpg",
-   "klein": "fotos/klein/kk-noordbrug.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-noordbrug.jpg"
   },
   {
    "id": "kk-zuidlaan",
@@ -253,8 +255,7 @@
    "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1s1aUxOMzYkrGGN0ZLOfT2KQ!2m2!1d50.8236618!2d3.2636543!3f85!4f5!5f0.6530859744825106",
    "added": 1798488325499,
    "foto": "fotos/kk-zuidlaan.jpg",
-   "klein": "fotos/klein/kk-zuidlaan.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-zuidlaan.jpg"
   },
   {
    "id": "kk-reepkaai",
@@ -268,8 +269,7 @@
    "embed": "https://www.google.com/maps/embed?pb=!4v1798488325515!6m8!1m7!1soyL2Gjkfm4v0_u_-QnjEjA!2m2!1d50.8296561!2d3.2643093!3f262!4f3!5f0.6530859744825106",
    "added": 1798488325498,
    "foto": "fotos/kk-reepkaai.jpg",
-   "klein": "fotos/klein/kk-reepkaai.jpg",
-   "verborgen": true
+   "klein": "fotos/klein/kk-reepkaai.jpg"
   },
   {
    "id": "kk-eloois",
