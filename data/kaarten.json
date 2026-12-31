@@ -2,6 +2,36 @@
  "versie": 1,
  "kaarten": [
   {
+   "id": "kk-hallen_kazerne",
+   "title": "De Hallen als kazerne",
+   "year": "Vóór 1910 (schatting)",
+   "src": "Wilhelm Hoffmann A.G., nr. A 3266, “Courtrai. La Caserne”",
+   "note": "Plaats goed onderbouwd: dit zijn de Hallen, herkenbaar aan de dubbele trapgevel en de lange zijgevel. Ze deden een tijd dienst als kazerne. De poorten zijn hier nog dichtgemetseld; tussen 1900 en 1910 werd het gebouw gerestaureerd. De Hallen brandden uit na het bombardement van 21 juli 1944 en werden later gesloopt. Nu is dit het Schouwburgplein.",
+   "lat": 50.82546,
+   "lng": 3.26547,
+   "head": 32,
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798719350784!6m8!1m7!1s2E5fyC4dnmT__a0jwRt_lw!2m2!1d50.8254821!2d3.2655013!3f32!4f6!5f0.6530859744825106",
+   "added": 1798719350784,
+   "foto": "fotos/kk-hallen_kazerne.jpg",
+   "klein": "fotos/klein/kk-hallen_kazerne.jpg",
+   "verborgen": true
+  },
+  {
+   "id": "kk-gerechtshof_nolfstraat",
+   "title": "Gerechtshof in de Burgemeester Nolfstraat",
+   "year": "Tussen 1875 en 1946",
+   "src": "Nr. 9, “Courtrai. Palais de Justice / Kortrijk. Gerechtshof”",
+   "note": "Plaats goed onderbouwd: de zuidwestelijke hoek van het gerechtshof, met zicht op de Burgemeester Nolfstraat naar het noordoosten. Dit is het gebouw van 1875, dat in 1946 uitbrandde. Het huidige gerechtshof op dezelfde plaats dateert van 1958.",
+   "lat": 50.8275,
+   "lng": 3.25852,
+   "head": 28,
+   "embed": "https://www.google.com/maps/embed?pb=!4v1798719350784!6m8!1m7!1sowP1Svg2w6vvKnQCtUfGGA!2m2!1d50.8274759!2d3.2585074!3f28!4f8!5f0.6530859744825106",
+   "added": 1798719350783,
+   "foto": "fotos/kk-gerechtshof_nolfstraat.jpg",
+   "klein": "fotos/klein/kk-gerechtshof_nolfstraat.jpg",
+   "verborgen": true
+  },
+  {
    "id": "kk-markt_belfort",
    "title": "Grote Markt met Belfort en stadhuis",
    "year": "Jaar onbekend",
