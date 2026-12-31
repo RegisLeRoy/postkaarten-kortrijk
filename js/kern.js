@@ -116,7 +116,7 @@ export function render() {
   const c = cur(); $('overview').hidden = !!c; $('edit').hidden = !c; drawMap();
   if (!c) return lijst();
   $('pic').src = adres(c.foto); $('pic').alt = c.title || 'Postkaart';
-  $('compare').disabled = !placed(c); haak.toon(c);
+  $('compare').disabled = !placed(c); toonVergelijk(c); haak.toon(c);
 }
 function lijst() {
   const toon = opVolgorde().filter(past);
@@ -210,13 +210,14 @@ const earthUrl = c => { const p = ahead(c, 70); return `https://earth.google.com
 /* Alleen de insluitcode die Google Maps zelf geeft wordt aanvaard. */
 export const embedSrc = t => { const m = /https:\/\/www\.google\.com\/maps\/embed\?pb=[^\s"'<>]+/.exec(t.replace(/&amp;/g, '&')); return m ? m[0] : ''; };
 
+/* Een panorama is van bovenaf genomen en heeft geen vergelijking. Zonder plek blijft de knop staan: het beheer toont er een aanwijzing op. */
+export const toonVergelijk = c => { $('compare').hidden = !!c.panorama && placed(c); };
+
 function openCompare() {
   const c = cur(); $('c-title').textContent = c.title || 'Zonder titel'; $('c-img').src = adres(c.foto); $('c-img').alt = c.title || 'Postkaart';
   $('c-then').textContent = c.year || 'Toen';
   $('l-sv').href = streetUrl(c); $('l-ge').href = earthUrl(c);
-  // Een panorama is van bovenaf genomen: daar past geen Street View bij.
-  $('src').querySelector('[data-v=street]').hidden = $('l-sv').hidden = !!c.panorama;
-  src = c.embed && !c.panorama ? 'street' : c.nu ? 'photo' : 'air'; mode = 'side';
+  src = c.embed ? 'street' : c.nu ? 'photo' : 'air'; mode = 'side';
   $('src').querySelector('[data-v=photo]').hidden = !haak.beheer && !c.nu;
   c.ov ||= innerWidth <= 760 ? { x: .05, y: .2, s: 90, o: 60 } : { x: .3, y: .25, s: 40, o: 60 }; $('o-op').value = c.ov.o; $('o-size').value = c.ov.s; lock(false);
   $('cmp').showModal(); drawCompare();
