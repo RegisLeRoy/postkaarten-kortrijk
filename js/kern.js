@@ -214,7 +214,9 @@ function openCompare() {
   const c = cur(); $('c-title').textContent = c.title || 'Zonder titel'; $('c-img').src = adres(c.foto); $('c-img').alt = c.title || 'Postkaart';
   $('c-then').textContent = c.year || 'Toen';
   $('l-sv').href = streetUrl(c); $('l-ge').href = earthUrl(c);
-  src = c.embed ? 'street' : c.nu ? 'photo' : 'air'; mode = 'side';
+  // Een panorama is van bovenaf genomen: daar past geen Street View bij.
+  $('src').querySelector('[data-v=street]').hidden = $('l-sv').hidden = !!c.panorama;
+  src = c.embed && !c.panorama ? 'street' : c.nu ? 'photo' : 'air'; mode = 'side';
   $('src').querySelector('[data-v=photo]').hidden = !haak.beheer && !c.nu;
   c.ov ||= innerWidth <= 760 ? { x: .05, y: .2, s: 90, o: 60 } : { x: .3, y: .25, s: 40, o: 60 }; $('o-op').value = c.ov.o; $('o-size').value = c.ov.s; lock(false);
   $('cmp').showModal(); drawCompare();

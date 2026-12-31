@@ -44,7 +44,7 @@ start({
   beheer: true, wijzig, straathulp: streetHelp, fotohulp: photoHelp,
   label: c => !placed(c) ? { textContent: 'Nog te plaatsen', className: 'todo' } : concept.has(c.id) ? { textContent: opSite(c.id) ? 'Gewijzigd, nog niet gepubliceerd' : 'Nieuw, nog niet gepubliceerd', className: 'gewijzigd' } : c.verborgen ? { textContent: 'Verborgen voor bezoekers', className: 'todo' } : { textContent: c.year || 'Jaar onbekend' },
   toon(c) {
-    $('f-zichtbaar').checked = !c.verborgen;
+    $('f-zichtbaar').checked = !c.verborgen; $('f-panorama').checked = !!c.panorama;
     for (const k of VELD) if ($('f-' + k).value !== (c[k] || '')) $('f-' + k).value = c[k] || '';
     $('dir').textContent = wind(c.head); $('f-head').value = Math.round(c.head) % 360; $('f-head').disabled = !placed(c);
     $('compare').textContent = placed(c) ? 'Vergelijk met nu' : 'Duid eerst de plek aan op de kaart';
@@ -52,6 +52,7 @@ start({
 });
 for (const k of VELD) $('f-' + k).oninput = e => { const c = cur(); c[k] = e.target.value; wijzig(c); };
 $('f-zichtbaar').onchange = e => { const c = cur(); if (e.target.checked) delete c.verborgen; else c.verborgen = true; wijzig(c); };
+$('f-panorama').onchange = e => { const c = cur(); if (e.target.checked) c.panorama = true; else delete c.panorama; wijzig(c); };
 $('f-head').oninput = e => { const c = cur(); c.head = +e.target.value; draaiStraatbeeld(c); wijzig(c); render(); };
 $('move').onclick = () => setPlacing(true);
 $('del').onclick = () => {
