@@ -18,7 +18,8 @@ document.body.insertAdjacentHTML('beforeend', `<dialog id="cmp" aria-labelledby=
  <div id="stage"><div id="then"><img id="c-img" alt="" draggable="false"><span class="tag" id="c-then"></span></div><div id="now"></div></div>
  <div class="bar"><div class="bar" id="tools" style="padding:0"><label>Zichtbaarheid<input id="o-op" type="range" min="0" max="100"></label><label>Grootte<input id="o-size" type="range" min="10" max="150"></label><button id="o-lock" aria-pressed="false"></button></div>
   <button id="c-photo">Foto van nu kiezen</button><a class="btn" id="l-sv" target="_blank" rel="noopener">Open in Street View</a><a class="btn main" id="l-ge" target="_blank" rel="noopener">Open in Google Earth</a></div></dialog>
-<dialog id="groot" aria-labelledby="g-title"><div class="bar"><h2 id="g-title"></h2><button id="g-zoom"></button><button id="g-close" autofocus>Sluiten</button></div><div id="g-vak"><img id="g-img" alt=""></div></dialog>
+<dialog id="galerij" aria-labelledby="gal-title"><div class="bar"><h2 id="gal-title"></h2><button id="gal-close" autofocus>Sluiten</button></div><div id="gal-lijst"></div></dialog>
+<dialog id="groot" aria-labelledby="g-title"><div class="bar"><h2 id="g-title"></h2><div class="seg" id="g-blader"><button id="g-vorige">Vorige</button><button id="g-volgende">Volgende</button></div><button id="g-kaart">Toon op de kaart</button><button id="g-zoom"></button><button id="g-close" autofocus>Sluiten</button></div><div id="g-vak"><img id="g-img" alt=""></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Ongedaan maken</button></div>`);
 
 const WMTS = 'https://geo.api.vlaanderen.be/';
@@ -104,9 +105,11 @@ export function select(id) {
 export function openLink() {
   const id = new URLSearchParams(location.hash.slice(1)).get('kaart');
   if (id && id !== sel && cards.some(c => c.id === id)) select(id);
+  if (location.hash === '#galerij' && !$('galerij').open) openGalerij();
 }
 addEventListener('hashchange', openLink);
 
+const opVolgorde = () => [...cards].sort((a, b) => b.added - a.added);
 const past = c => !zoek || [c.title, c.year, c.src, haak.beheer ? c.note : ''].join(' ').toLocaleLowerCase('nl').includes(zoek);
 $('filter').oninput = e => { zoek = e.target.value.trim().toLocaleLowerCase('nl'); lijst(); };
 export function render() {
@@ -116,7 +119,7 @@ export function render() {
   $('compare').disabled = !placed(c); haak.toon(c);
 }
 function lijst() {
-  const toon = cards.filter(past).sort((a, b) => b.added - a.added);
+  const toon = opVolgorde().filter(past);
   $('count').textContent = cards.length === 1 ? '1 postkaart' : cards.length + ' postkaarten';
   $('geen').hidden = !!toon.length || !cards.length;
   $('list').replaceChildren(...toon.map(x => {
@@ -145,16 +148,45 @@ function zoom(on, x = .5, y = .5) {
   $('g-zoom').textContent = on ? 'Uitzoomen' : 'Inzoomen';
   v.scrollLeft = x * i.offsetWidth - v.clientWidth / 2; v.scrollTop = y * i.offsetHeight - v.clientHeight / 2;
 }
-grootKnop.onclick = () => {
-  const c = cur(); $('g-title').textContent = c.title || 'Zonder titel'; $('g-img').src = adres(c.foto); $('g-img').alt = c.title || 'Postkaart';
-  $('groot').showModal(); zoom(false);
+/* Uit de galerij kun je door alle postkaarten bladeren, uit het zijpaneel zie je alleen de gekozen kaart. */
+let reeks = [], plek = 0;
+function toonGroot(lijst, nr) {
+  reeks = lijst; plek = (nr + lijst.length) % lijst.length; const c = reeks[plek];
+  $('g-blader').hidden = reeks.length < 2; $('g-kaart').hidden = !$('galerij').open;
+  $('g-title').textContent = c.title || 'Zonder titel'; $('g-img').src = adres(c.foto); $('g-img').alt = c.title || 'Postkaart';
+  if (!$('groot').open) $('groot').showModal();
+  zoom(false);
+}
+grootKnop.onclick = () => toonGroot([cur()], 0);
+$('g-vorige').onclick = () => toonGroot(reeks, plek - 1);
+$('g-volgende').onclick = () => toonGroot(reeks, plek + 1);
+$('groot').onkeydown = e => {
+  if (reeks.length < 2 || $('g-vak').classList.contains('zoom') || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.preventDefault(); toonGroot(reeks, plek + (e.key === 'ArrowLeft' ? -1 : 1));
 };
+$('g-kaart').onclick = () => { const c = reeks[plek]; $('groot').close(); $('galerij').close(); select(c.id); };
 $('g-img').onload = () => zoom(false);
 $('g-zoom').onclick = () => zoom(!$('g-vak').classList.contains('zoom'));
 $('g-img').onclick = e => { const b = e.target.getBoundingClientRect(); zoom(!$('g-vak').classList.contains('zoom'), (e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); };
 $('g-vak').onclick = e => { if (e.target === e.currentTarget) $('groot').close(); };
 $('g-close').onclick = () => $('groot').close();
 addEventListener('resize', () => { if ($('groot').open) zoom(false); });
+
+/* ---------- Galerij ---------- */
+const galerijKnop = el('button', { id: 'galerij-open', textContent: 'Galerij' });
+document.querySelector('header h1').after(galerijKnop);
+const adresbalk = hash => history.replaceState(null, '', hash || location.pathname + location.search);
+function openGalerij() {
+  const alle = opVolgorde(); $('gal-title').textContent = alle.length === 1 ? '1 postkaart' : alle.length + ' postkaarten';
+  $('gal-lijst').replaceChildren(...alle.map((c, i) => {
+    const b = el('button', { onclick: () => toonGroot(alle, i) });
+    b.append(el('img', { loading: 'lazy', src: adres(c.klein), alt: '' }), el('b', { textContent: c.title || 'Zonder titel' }), el('span', haak.label(c))); return b;
+  }));
+  $('galerij').showModal(); $('gal-lijst').scrollTop = 0; adresbalk('#galerij');
+}
+galerijKnop.onclick = openGalerij;
+$('gal-close').onclick = () => $('galerij').close();
+$('galerij').onclose = () => { if (location.hash === '#galerij') adresbalk(sel && '#kaart=' + encodeURIComponent(sel)); };
 
 /* ---------- Straat zoeken ---------- */
 $('sf').onsubmit = async e => {
