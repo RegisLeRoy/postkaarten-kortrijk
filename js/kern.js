@@ -18,6 +18,7 @@ document.body.insertAdjacentHTML('beforeend', `<dialog id="cmp" aria-labelledby=
  <div id="stage"><div id="then"><img id="c-img" alt="" draggable="false"><span class="tag" id="c-then"></span></div><div id="now"></div></div>
  <div class="bar"><div class="bar" id="tools" style="padding:0"><label>Zichtbaarheid<input id="o-op" type="range" min="0" max="100"></label><label>Grootte<input id="o-size" type="range" min="10" max="150"></label><button id="o-lock" aria-pressed="false"></button></div>
   <button id="c-photo">Foto van nu kiezen</button><a class="btn" id="l-sv" target="_blank" rel="noopener">Open in Street View</a><a class="btn main" id="l-ge" target="_blank" rel="noopener">Open in Google Earth</a></div></dialog>
+<dialog id="groot" aria-labelledby="g-title"><div class="bar"><h2 id="g-title"></h2><button id="g-zoom"></button><button id="g-close" autofocus>Sluiten</button></div><div id="g-vak"><img id="g-img" alt=""></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Ongedaan maken</button></div>`);
 
 const WMTS = 'https://geo.api.vlaanderen.be/';
@@ -131,6 +132,29 @@ export function toast(msg, undo) {
   const t = $('toast'), b = t.querySelector('button'); t.querySelector('span').textContent = msg; t.hidden = false; b.hidden = !undo;
   b.onclick = () => { t.hidden = true; undo(); }; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 8000);
 }
+
+/* ---------- Foto in het groot ---------- */
+const grootKnop = el('button', { id: 'pic-groot', title: 'Bekijk de foto in het groot' });
+{ const pic = $('pic'); pic.replaceWith(grootKnop); grootKnop.append(pic); }
+/* Klik op de foto: van passend naar dubbel zo groot rond die plek, en terug. */
+function zoom(on, x = .5, y = .5) {
+  const v = $('g-vak'), i = $('g-img'); if (!i.naturalWidth) return;
+  i.style.width = 0; // eerst meten zonder schuifbalken
+  const past = Math.floor(Math.min(v.clientWidth, v.clientHeight * i.naturalWidth / i.naturalHeight));
+  v.classList.toggle('zoom', on); i.style.width = past * (on ? 2 : 1) + 'px';
+  $('g-zoom').textContent = on ? 'Uitzoomen' : 'Inzoomen';
+  v.scrollLeft = x * i.offsetWidth - v.clientWidth / 2; v.scrollTop = y * i.offsetHeight - v.clientHeight / 2;
+}
+grootKnop.onclick = () => {
+  const c = cur(); $('g-title').textContent = c.title || 'Zonder titel'; $('g-img').src = adres(c.foto); $('g-img').alt = c.title || 'Postkaart';
+  $('groot').showModal(); zoom(false);
+};
+$('g-img').onload = () => zoom(false);
+$('g-zoom').onclick = () => zoom(!$('g-vak').classList.contains('zoom'));
+$('g-img').onclick = e => { const b = e.target.getBoundingClientRect(); zoom(!$('g-vak').classList.contains('zoom'), (e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height); };
+$('g-vak').onclick = e => { if (e.target === e.currentTarget) $('groot').close(); };
+$('g-close').onclick = () => $('groot').close();
+addEventListener('resize', () => { if ($('groot').open) zoom(false); });
 
 /* ---------- Straat zoeken ---------- */
 $('sf').onsubmit = async e => {
