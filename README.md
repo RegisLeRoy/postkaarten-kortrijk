@@ -29,6 +29,7 @@ De sleutel blijft in je browser en gaat alleen naar GitHub. Deel ze met niemand.
 | `fotos/`, `fotos/klein/`, `fotos/nu/` | de foto's, de verkleinde versies en foto's van nu |
 | `js/kern.js` | alles wat viewer en beheer delen |
 | `js/admin.js`, `js/github.js` | het beheer en het publiceren |
+| `js/teller.js` | bezoekersteller via GoatCounter, alleen te zien in het beheer na aanmelden |
 | `lib/leaflet/` | de kaartbibliotheek Leaflet 1.9.4 |
 
 Wijzigingen staan eerst als concept in de browser. *Publiceren* zet ze samen in één commit. Kaarten zonder plaats blijven een concept.

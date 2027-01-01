@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://geo.api.vlaanderen.be https://raw.githubusercontent.com; connect-src 'self' https://geo.api.vlaanderen.be https://api.github.com; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://geo.api.vlaanderen.be https://raw.githubusercontent.com; connect-src 'self' https://geo.api.vlaanderen.be https://api.github.com https://postkaarten-kortrijk.goatcounter.com; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
 <title>Beheer · Postkaarten van Kortrijk</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../lib/leaflet/leaflet.css"><link rel="stylesheet" href="../css/app.css"></head><body>
 <header><h1>Beheer postkaarten</h1><button class="main" id="add">Postkaart toevoegen</button><button id="more">Bewaren en instellingen</button><button id="account"></button></header>
 <div id="work"><aside id="side">
-  <div id="status"><p id="s-tekst" role="status"></p><div class="row"><button class="main" id="publiceer">Publiceren</button><button id="herstel">Wijzigingen weggooien</button></div></div>
+  <div id="status"><p id="s-tekst" role="status"></p><p id="teller" class="soft" hidden></p><div class="row"><button class="main" id="publiceer">Publiceren</button><button id="herstel">Wijzigingen weggooien</button></div></div>
   <div id="overview" style="display:contents"><h2 id="count" aria-live="polite">Postkaarten laden…</h2>
    <input id="filter" type="search" aria-label="Zoek in de postkaarten" placeholder="Zoek in de postkaarten" autocomplete="off">
    <p id="geen" class="soft" hidden>Geen postkaart gevonden. Probeer een ander woord.</p><div id="list"></div></div>
