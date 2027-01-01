@@ -1,6 +1,7 @@
 // Het beheer: kaarten toevoegen, wijzigen, wissen en publiceren.
 // Wijzigingen staan eerst als concept in deze browser (IndexedDB) en gaan pas na “Publiceren” naar de site.
 import { $, ROOT, el, start, kaarten, zetKaarten, cur, placed, wind, select, render, openLink, setPlacing, draaiStraatbeeld, drawCompare, toonVergelijk, helpBox, embedSrc, streetUrl, toast, laadKaarten } from './kern.js';
+import { aantalBezoeken } from './teller.js';
 import { toJpeg, bytes, download, day, zip, maakKmz } from './bestand.js';
 import { github } from './github.js';
 
@@ -132,7 +133,12 @@ const bewaar = { lees: k => { try { return sessionStorage.getItem('pb-' + k) ?? 
 /* Op naam.github.io/project/ is het project af te leiden uit het adres. */
 const gok = () => { const naam = /^([\w-]+)\.github\.io$/.exec(location.hostname)?.[1], map = new URL(ROOT).pathname.split('/')[1]; return naam ? `${naam}/${map || naam + '.github.io'}` : ''; };
 let repo = '', tak = '';
-function toonAccount() { $('account').textContent = gh ? 'Afmelden' : 'Aanmelden'; }
+function toonAccount() { $('account').textContent = gh ? 'Afmelden' : 'Aanmelden'; toonTeller(); }
+/* Het aantal bezoeken staat er alleen voor wie aangemeld is. */
+async function toonTeller() {
+  $('teller').hidden = !gh; if (!gh) return;
+  const n = await aantalBezoeken(); $('teller').textContent = n === null ? 'Het aantal bezoeken is nu niet op te halen.' : `De site is ${n.toLocaleString('nl-BE')} keer geopend.`;
+}
 function afmelden() { gh = null; bewaar.wis('sleutel'); toonAccount(); }
 function vraagAanmelden() {
   $('a-repo').value = bewaar.lees('repo') || gok(); $('a-sleutel').value = ''; $('a-fout').textContent = ''; maakLink(); $('aanmelden').showModal(); $(($('a-repo').value ? 'a-sleutel' : 'a-repo')).focus();
